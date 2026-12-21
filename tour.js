@@ -32,7 +32,7 @@ function terrain(){
  const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(devicePixelRatio,2);
  canvas.width=w*scale; canvas.height=h*scale;ctx.scale(scale,scale);
  const phone=w<760;
- const Y=phone?402:Math.min(440,320+w*.06);
+ const Y=$('.hero').offsetHeight-(phone?43:198);
  const extent=phone?w*.6:Math.min(w*.58,990);
  for(const right of [false,true]){
   ctx.save();
@@ -78,7 +78,9 @@ function terrain(){
   ctx.restore();
  }
 }
-new ResizeObserver(terrain).observe(canvas);
+const landscape=new ResizeObserver(terrain);
+landscape.observe(canvas);
+landscape.observe($('.hero'));
 
 const gallery=$('#screens'), dialog=$('#gallery-view'), detailView=$('#detail'),rail=$('#rail'),stages=$('#stages');
 const shot=$('#shot'),large=$('#large img');
