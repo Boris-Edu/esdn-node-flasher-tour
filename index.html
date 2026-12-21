@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090912">
+<meta name="theme-color" content="#140c20">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>ESDN Node Flasher for Mac</title>
-<meta name="description" content="Prepare Dragino sensor nodes on your Mac. Read settings over Bluetooth, compare templates and verify SDI12-CB firmware before deployment.">
+<title>ESDN Node Flasher for Dragino sensors on Mac</title>
+<meta name="description" content="Import your device key table once, connect to Dragino sensors over Bluetooth and keep firmware on your Mac for offline fieldwork.">
 <meta property="og:title" content="ESDN Node Flasher for Mac">
 <meta property="og:description" content="Get your Dragino sensor nodes ready for the field. Explore a simulated Bluetooth session and the Mac app.">
 <meta property="og:image" content="https://boris-edu.github.io/esdn-node-flasher-tour/images/compare.png">
@@ -27,8 +27,9 @@
 </svg>
 <header>
  <div class="bar wrap">
+  <a class="institution" href="https://water.ecu.edu/"><img src="images/ecu-wrc.png" alt="ECU Water Resources Center" width="4123" height="703"></a>
   <a class="brand" href="#top"><img src="icons/NodeRunning.png" width="44" height="44" alt="">ESDN Node Flasher</a>
-  <nav id="links" aria-label="Main"><a href="#screens">Screenshots</a><a href="#how">How it works</a><a href="#firmware">Firmware</a><a href="#faq">FAQ</a></nav>
+  <nav id="links" aria-label="Main"><a href="#screens">Screenshots</a><a href="#how">How it works</a><a href="#firmware">Firmware</a><a href="#video">Video</a><a href="#faq">FAQ</a></nav>
   <a class="btn small" href="mailto:esdn@ecu.edu?subject=ESDN%20Node%20Flasher%20access">Contact us <svg class="ne"><use href="#arrow"/></svg></a>
   <button class="menu" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
  </div>
@@ -37,9 +38,10 @@
  <div class="intro">
   <canvas id="terrain" aria-hidden="true"></canvas><div aria-hidden="true" id="signals"><i class="beacon"></i><i class="beacon"></i></div>
   <section class="hero wrap" aria-labelledby="headline">
-   <a class="news" href="#saved"><b>NEW IN 0.2</b> Import your node list <svg><use href="#arrow"/></svg></a>
-   <h1 id="headline">Sensor nodes,<br><span>ready for the field.</span></h1>
-   <p>Read Dragino nodes over Bluetooth, compare settings with a template, and verify firmware on your Mac.</p>
+   <a class="institution compact" href="https://water.ecu.edu/"><img src="images/ecu-wrc.png" alt="ECU Water Resources Center" width="4123" height="703"></a>
+   <a class="news" href="#saved"><b>NEW IN 0.2</b> Import your device keys <svg><use href="#arrow"/></svg></a>
+   <h1 id="headline">Dragino nodes,<br><span>ready for the field.</span></h1>
+   <p>Import your device table once. Connect over Bluetooth without retyping AT PINs and update firmware offline from your Mac.</p>
    <div class="actions">
     <a class="btn" href="#how"><svg><use href="#play"/></svg>See how it works</a>
     <a class="btn outline" href="#access">Request access <svg><use href="#arrow"/></svg></a>
@@ -58,20 +60,22 @@
     </div>
     <button class="next side" aria-label="Next screenshot"><svg><use href="#arrow"/></svg></button>
    </div>
-   <div id="stages" role="group" aria-label="Simulated firmware stages" hidden></div>
+   <div class="switcher">
+    <p class="hint">Sample data · Select the image to enlarge it. Swipe to browse.</p>
+    <div id="stages" role="group" aria-label="Simulated firmware stages" aria-hidden="true" inert></div>
+   </div>
    <div class="caption">
     <div aria-live="polite" aria-atomic="true"><h2 id="title">Compare settings</h2><p id="note">Find a difference between the node and its template.</p></div>
     <div class="paging"><button class="prev" aria-label="Previous screen"><svg><use href="#arrow"/></svg></button>
      <span id="count"></span><button class="next" aria-label="Next screen"><svg><use href="#arrow"/></svg></button></div>
    </div>
    <nav id="rail" aria-label="Choose a screenshot"></nav>
-   <p class="hint">Sample data · Select the image to enlarge it. Swipe to browse.</p>
   </section>
  </div>
  <section id="how" class="section wrap">
   <div class="heading"><div class="eyebrow">How it works</div>
    <h2>One check <span>before deployment.</span></h2>
-   <p>Follow a sample station from the first Bluetooth signal to a verified change.</p></div>
+   <p>Follow Creek Station 02 from discovery to a verified change. The gold outline shows where to look in the app.</p></div>
   <div class="workflow">
    <div id="steps" role="group" aria-label="Walkthrough steps">
     <button aria-pressed="true"><b>01</b><strong>Find the right node</strong><span>Match the station name and full IMEI or DevEUI before you connect.</span></button>
@@ -81,36 +85,43 @@
    </div>
    <div class="simulation">
     <div class="simbar"><svg><use href="#bluetooth"/></svg> BLE simulation <button id="pause">Pause</button></div>
+    <div class="capture">
+     <button id="focus" aria-label="Enlarge the highlighted area">
+      <img id="capture-image" src="images/find.png" alt="Find a Bluetooth node">
+      <span class="spot"></span>
+     </button>
+    </div>
     <div id="scene" aria-live="off">
-     <div class="demo discover">
-      <div class="radar"><i></i><i></i><i></i><svg><use href="#bluetooth"/></svg></div>
-      <div class="row"><strong>Creek Station 02</strong><small>−50 dBm</small></div>
-      <div class="row"><strong>North Marsh</strong><small>−62 dBm</small></div>
-     </div>
+     <div class="demo discover"><div class="radar"><i></i><i></i><i></i><svg><use href="#bluetooth"/></svg></div>
+      <div><strong>Creek Station 02</strong><span>Find → Connect</span></div><small>−50 dBm</small></div>
      <div class="demo login" hidden>
-      <div class="command">Creek Station 02</div>
-      <div class="log"><b>BLE</b> Connected</div><div class="log"><b>TX</b> Password sent</div>
-      <div class="log"><b>BLE</b> Write acknowledged</div><div class="log good"><b>RX</b> Login confirmed</div>
-      <div class="log"><b>TX</b> AT+CFG</div>
+      <div class="log"><b>TX</b> Password sent</div><div class="log"><b>BLE</b> Write acknowledged</div><div class="log good"><b>RX</b> PIN accepted</div>
      </div>
-     <div class="demo compare" hidden><div class="command">Upload interval <small>AT+TDC</small></div>
-      <div class="duo"><div>Node<strong>30 <small>min</small></strong><i></i></div><div>Template<strong>60 <small>min</small></strong><i></i></div></div>
-      <div class="notice">1 difference to review</div></div>
-     <div class="demo verify" hidden><div class="tick"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></div><strong>Settings verified</strong>
-      <div class="row">Node <small>3,600 seconds</small></div><div class="row">Hourly template <small>3,600 seconds</small></div>
-     </div>
+     <div class="demo compare" hidden><div class="duo"><div>Node<strong>30 <small>min</small></strong><i></i></div><div>Template<strong>60 <small>min</small></strong><i></i></div></div></div>
+     <div class="demo verify" hidden><div class="tick"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></div><div><strong>Node matches template</strong><span>TDC reads 3,600 seconds on both sides.</span></div></div>
     </div>
     <div class="progress"><i></i></div>
    </div>
   </div>
-  <p class="hint">This simulation runs in your browser. It never connects to a node.</p>
+  <p class="hint">Select the highlighted screenshot to zoom in. This walkthrough uses sample data and never connects to a node.</p>
  </section>
  <section class="section wrap" id="tools">
-  <div class="heading"><div class="eyebrow">Inside the app</div><h2>From one station <span>to a whole network.</span></h2></div>
+  <div class="heading"><div class="eyebrow">Built for Dragino sensors</div><h2>Prepare once. <span>Work offline.</span></h2></div>
   <div class="features">
-   <article><svg><use href="#box"/></svg><h3>Bring your node list</h3><p>Import Excel, CSV or TSV. Match saved AT PINs to full device IDs and review conflicts before saving.</p><a href="#saved">See saved nodes <svg><use href="#arrow"/></svg></a></article>
-   <article><svg><use href="#pulse"/></svg><h3>Follow the connection</h3><p>Watch login and reconnects in the BLE terminal. Query a setting or send a command directly.</p><a href="#terminal">Open the terminal view <svg><use href="#arrow"/></svg></a></article>
-   <article><svg><use href="#bluetooth"/></svg><h3>Check the firmware</h3><p>Review a verified SDI12-CB image, follow the transfer and check the version after reboot.</p><a href="#firmware">Step through a flash <svg><use href="#arrow"/></svg></a></article>
+   <article><svg><use href="#box"/></svg><h3>Import once. Skip the typing.</h3><p>Import your device key table from Excel, CSV or TSV. The app matches each AT PIN to a DevEUI or IMEI and fills it in on future connections.</p><a href="#saved">See saved nodes <svg><use href="#arrow"/></svg></a></article>
+   <article><svg><use href="#bluetooth"/></svg><h3>Take firmware into the field</h3><p>Keep Dragino firmware on your Mac and import local BIN files. Check versions offline and flash verified SDI12-CB images, even without an internet connection.</p><a href="#library">Explore the firmware library <svg><use href="#arrow"/></svg></a></article>
+   <article><svg><use href="#pulse"/></svg><h3>See what the node says</h3><p>Follow each login and reconnect in the BLE terminal. Query the upload interval or send a command directly to a connected node.</p><a href="#terminal">Open the terminal view <svg><use href="#arrow"/></svg></a></article>
+  </div>
+ </section>
+ <section id="video" class="section wrap">
+  <div class="film-copy"><div class="eyebrow">Video walkthrough</div>
+   <h2>From the bench <span>to the field.</span></h2>
+   <p>Our upcoming video will show how to set up a Dragino node, read its settings and update its firmware.</p>
+   <a href="#firmware">Try the interactive flash demo <svg><use href="#arrow"/></svg></a>
+  </div>
+  <div class="poster" role="img" aria-label="ESDN Node Flasher video walkthrough coming soon on YouTube">
+   <div class="reel" aria-hidden="true"><img src="images/saved-nodes.png" alt=""><img src="images/flash.png" alt=""></div>
+   <div class="film-status"><svg viewBox="0 0 48 34" aria-hidden="true"><rect x="1" y="1" width="46" height="32" rx="9" fill="currentColor" stroke="none"/><path d="M20 10v14l12-7Z" fill="#180d20" stroke="none"/></svg>Coming soon on YouTube</div>
   </div>
  </section>
  <section id="faq" class="section wrap">
@@ -118,6 +129,7 @@
   <details><summary>What do I need on my Mac?</summary><p>The Mac build runs on Apple silicon with macOS 14 or later. Allow Bluetooth access for the app. The build is ad hoc signed and has no Apple notarization, so macOS may block it.</p></details>
   <details><summary>Which nodes can I use?</summary><p>Use the 15-digit IMEI for cellular nodes or the 16-character DevEUI for LoRaWAN nodes. Compatible DevEUI nodes support reads. The app supports firmware flashing on the SDI12-CB.</p></details>
   <details><summary>What happens if Bluetooth drops?</summary><p>During a saved-PIN cellular read, the app can reconnect to the same device up to twice before login. It never automatically repeats a settings write. The BLE indicator shows when the link drops.</p><a href="#guide">View the connection guide <svg><use href="#arrow"/></svg></a></details>
+  <details><summary>What goes in my device key table?</summary><p>Use one row per node. Include DevEUI for LoRaWAN or IMEI for cellular, plus the six-character AT PIN. Use text cells to keep leading zeros. You can add a name and model, then review conflicts in Saved nodes → Import table. Leave out network and application keys.</p></details>
   <details><summary>Where are my PINs stored?</summary><p>The Mac app stores PINs as plain text in files restricted to your account. Exports leave them out by default. If you include PINs, anyone with the workbook can read them. Keep it private.</p></details>
  </section>
  <section id="access" class="section wrap">
@@ -127,8 +139,12 @@
   </div>
  </section>
 </main>
-<footer class="wrap"><a href="#top" class="brand">ESDN Node Flasher <svg><use href="#arrow"/></svg></a><span>Boris Dessimond, Dr. Sc. · ECU Water Resources Center</span><span>Fully built with Codex for Researchers.</span></footer>
-<dialog aria-label="Screenshot viewer">
+<footer class="wrap"><a href="https://water.ecu.edu/" class="wrc-footer"><img src="images/ecu-wrc.png" width="4123" height="703" alt="ECU Water Resources Center"></a><span>Boris Dessimond, Dr. Sc. · ECU Water Resources Center</span><span>Fully built with Codex for Researchers.</span></footer>
+<dialog id="detail" aria-label="Highlighted app screenshot">
+ <div class="toolbar"><b></b><button aria-label="Close highlighted screenshot" autofocus>×</button></div>
+ <div class="inspect"><div class="marked"><img alt=""><span class="spot"></span></div></div>
+</dialog>
+<dialog id="gallery-view" aria-label="Screenshot viewer">
  <div class="viewer"><div class="toolbar"><button class="prev" aria-label="Previous image"><svg><use href="#arrow"/></svg></button><b></b><button class="next" aria-label="Next image"><svg><use href="#arrow"/></svg></button><button id="close" aria-label="Close viewer" autofocus>×</button></div>
  <button id="large" aria-label="Toggle actual size"><img alt=""></button></div>
 </dialog>

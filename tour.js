@@ -1,9 +1,9 @@
 const screens = [
  ['Compare settings','The highlighted TDC row shows a 30-minute upload interval. The hourly template expects 60.','images/compare.png'],
- ['Choose firmware','Check the running version and select a verified file for the SDI12-CB.','images/firmware.png'],
+ ['Choose firmware','Check the running version against Dragino firmware stored on your Mac, even offline.','images/firmware.png'],
  ['Flash firmware','Simulation · The node has acknowledged 81,920 of 115,716 bytes.','images/flash.png'],
  ['Find a node','Match the device ID, then choose Connect to read its settings.','images/find.png'],
- ['Saved nodes','Import your station list once. The app remembers each AT PIN by the full Bluetooth ID.','images/saved-nodes.png'],
+ ['Saved nodes','Import a device key table once. Saved AT PINs are matched by the full DevEUI or IMEI.','images/saved-nodes.png'],
  ['Templates folder','Share a saved JSON file or keep separate versions for each site.','images/templates.jpg'],
  ['Edit a template','The eye compares a setting. The pencil allows changes after confirmation.','images/editor.png'],
  ['Bluetooth guide','The radio acknowledges delivery. The node confirms login.','images/ble-guide.png'],
@@ -32,12 +32,12 @@ function terrain(){
  const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(devicePixelRatio,2);
  canvas.width=w*scale; canvas.height=h*scale;ctx.scale(scale,scale);
  const phone=w<760;
- const Y=phone?375:Math.min(440,320+w*.06);
+ const Y=phone?402:Math.min(440,320+w*.06);
  const extent=phone?w*.6:Math.min(w*.58,990);
  for(const right of [false,true]){
   ctx.save();
   if(right){ctx.translate(w,0);ctx.scale(-1,1)}
-  const rgb=right?'171,106,255':'39,216,247';
+  const rgb=right?'254,201,35':'169,124,201';
   const tone=a=>'rgba('+rgb+','+a+')';
   const wave=(x,t)=>{
     const p=x/extent, phase=right?1.1:0;
@@ -68,7 +68,7 @@ function terrain(){
     ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,y);ctx.stroke();
     ctx.beginPath();ctx.ellipse(x,base,10,3,0,0,2*Math.PI);ctx.stroke();
     ctx.shadowBlur=15;ctx.shadowColor=tone(1);
-    ctx.fillStyle=right?'#dab8ff':'#8effff';
+    ctx.fillStyle=right?'#fec923':'#e5d1e8';
     ctx.beginPath();ctx.arc(x,y,3.5*size,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
     for(let n=1;n<=3;n++){
       ctx.beginPath();ctx.arc(x,y,(phone?7:11)*n*size,0,2*Math.PI);
@@ -80,7 +80,7 @@ function terrain(){
 }
 new ResizeObserver(terrain).observe(canvas);
 
-const gallery=$('#screens'), dialog=$('dialog'),rail=$('#rail'),stages=$('#stages');
+const gallery=$('#screens'), dialog=$('#gallery-view'), detailView=$('#detail'),rail=$('#rail'),stages=$('#stages');
 const shot=$('#shot'),large=$('#large img');
 let current=0,stage=1;
 function button(parent,title,action) {
@@ -105,9 +105,12 @@ function show(i){
  $('#count').textContent=String(current+1).padStart(2,'0')+' / '+String(screens.length).padStart(2,'0');
  shot.src=flashing?frame:url;
  shot.alt=name+(flashing?' · '+step:'')+'. '+$('#note').textContent;
- $('.toolbar b').textContent=name+(flashing?' · '+step:'');
+ $('#gallery-view .toolbar b').textContent=name+(flashing?' · '+step:'');
  if(dialog.open)expand();
- stages.hidden=!flashing;
+ stages.inert=!flashing;
+ stages.setAttribute('aria-hidden',String(!flashing));
+ $('.switcher').classList.toggle('flashing',flashing);
+ $('.switcher .hint').setAttribute('aria-hidden',String(flashing));
  Array.from(stages.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===stage)));
  Array.from(rail.children).forEach((b,n)=>b.setAttribute('aria-current',String(n===current)));
  const thumb=rail.children[current];
@@ -127,6 +130,7 @@ all('.prev').forEach(b=>b.onclick=()=>show(current-1));
 all('.next').forEach(b=>b.onclick=()=>show(current+1));
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')setMenu(false);
+ if(detailView.open)return;
  if(!dialog.open && !gallery.contains(document.activeElement) && (gallery.getBoundingClientRect().top>innerHeight/2 || gallery.getBoundingClientRect().bottom<innerHeight/2))return;
  if(e.metaKey||e.altKey||e.ctrlKey)return;
  if(e.key==='ArrowRight')show(current+1);
@@ -146,7 +150,7 @@ for(const el of [$('.picture'),$('#large')]){
   start=null;
  },{passive:false});
 }
-const destinations={'#screens':0,'#saved':4,'#firmware':2,'#terminal':8,'#guide':7};
+const destinations={'#screens':0,'#saved':4,'#library':1,'#firmware':2,'#terminal':8,'#guide':7};
 function route(){
  const dest=destinations[location.hash];
  if(dest===undefined)return;
@@ -158,11 +162,40 @@ window.addEventListener('hashchange',route);
 show(0);route();
 
 // Workflow timer runs only when the simulation is visible.
+// Hotspots are percentages of the sample app windows, independent of screen size.
+const captures=[
+ ['images/find.png','Find a Bluetooth node — Creek Station 02 and its Connect button',2,34,96,11],
+ ['images/terminal.png','BLE terminal — write acknowledgment and PIN accepted',2.5,37.2,67,8.6],
+ ['images/settings-review.png','Comparison — TDC differs, 1800 versus 3600 seconds',2.2,49,95.6,4.2],
+ ['images/settings-verified.png','Readback — TDC matches at 3600 seconds',2.2,49,95.6,4.2]
+];
+function mark(container,n){
+ const [url,caption,...bounds]=captures[n], image=container.querySelector('img');
+ image.src=url;image.alt=caption;
+ ['--x','--y','--w','--h'].forEach((k,i)=>container.style.setProperty(k,bounds[i]+'%'));
+}
+$('#focus').onclick=()=>{
+ const marked=$('.marked');
+ mark(marked,active);
+ $('#detail .toolbar b').textContent=steps[active].querySelector('strong').textContent;
+ detailView.showModal();sync();
+ const scroller=$('.inspect');
+ // Keep the relevant part of the window in view on a phone.
+ const focalX=[.8,.38,.48,.48][active];
+ scroller.scrollLeft=scroller.scrollWidth*focalX-scroller.clientWidth/2;
+ scroller.scrollTop=marked.offsetHeight*(captures[active][3]+captures[active][5]/2)/100-scroller.clientHeight/2;
+};
+$('#detail button').onclick=()=>detailView.close();
+detailView.addEventListener('close',()=>sync());
 const steps=all('#steps button'), scenes=all('.demo');
 let active=0,elapsed=0,last=0,visible=false,playing=!reduced.matches,frameID;
 function step(n){
  $('.simulation').classList.remove('manual');
  active=n;elapsed=0;
+ mark($('#focus'),n);
+ if(!reduced.matches){
+   $('#focus').animate([{opacity:.5},{opacity:1}],{duration:300});
+ }
  steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
  scenes.forEach((s,i)=>s.hidden=i!==active);
  $('.progress i').style.transform='scaleX(0)';
@@ -176,7 +209,7 @@ function tick(now){
 function sync(){
  cancelAnimationFrame(frameID);
  $('#pause').textContent=playing?'Pause':'Play';
- const running=playing&&visible&&!document.hidden&&!dialog.open;
+ const running=playing&&visible&&!document.hidden&&!dialog.open&&!detailView.open;
  $('.simulation').classList.toggle('paused',!running);
  if(running){last=performance.now();frameID=requestAnimationFrame(tick)}
 }
