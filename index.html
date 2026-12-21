@@ -1,172 +1,137 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<meta name="description" content="Explore ESDN Node Flasher for Mac. Read Dragino field nodes over Bluetooth, compare templates and review firmware updates. Contact the team for access.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090912">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ESDN Node Flasher for Mac</title>
+<meta name="description" content="Prepare Dragino sensor nodes on your Mac. Read settings over Bluetooth, compare templates and verify SDI12-CB firmware before deployment.">
+<meta property="og:title" content="ESDN Node Flasher for Mac">
+<meta property="og:description" content="Get your Dragino sensor nodes ready for the field. Explore a simulated Bluetooth session and the Mac app.">
+<meta property="og:image" content="https://boris-edu.github.io/esdn-node-flasher-tour/images/compare.png">
 <link rel="icon" href="icons/NodeRunning.png">
-<title>ESDN Node Flasher · Mac tour</title>
-<style>
-:root {color-scheme:light dark;--bg:#fff;--ink:#1f2328;--sub:#59636e;--edge:#d1d9e0;--control:#f6f8fa;--accent:#0969da;--active:#ddf4ff}
-@media(prefers-color-scheme:dark){
- :root {--bg:#0d1117;--ink:#f0f6fc;--sub:#9198a1;--edge:#3d444d;--control:#212830;--accent:#79c0ff;--active:#172d45}
-}
-* {box-sizing:border-box}
-body {margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main {width:min(1096px,100%);margin:auto;padding:20px 24px}
-header,nav,.turn,.pager,#stages,footer {display:flex;align-items:center;gap:10px}
-header {border-bottom:1px solid var(--edge);padding-bottom:14px;font-size:16px}
-header img {width:46px}
-header strong {letter-spacing:-.02em;font-size:19px}
-.intro {font-size:14px;color:var(--sub)}
-.access {display:inline-flex;align-items:center;gap:8px;border-radius:8px;background:#1f883d;color:white;font-size:14px;font-weight:600;text-decoration:none;padding:8px 15px;white-space:nowrap}
-.access:hover {background:#1a7f37}
-.credit {width:100%}
-.credit a {color:var(--accent)}
-@media(max-width:900px){
- header {flex-wrap:wrap}
- header div {flex:1}
- header .intro {display:none}
- header select#jump {order:3;max-width:none;width:100%;margin-top:4px}
- header strong {font-size:16px}
- .access {padding:7px 10px}
-}
-header select {margin-left:auto;max-width:45%}
-.turn {justify-content:space-between;margin:18px 0 14px}
-h1 {margin:0;font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.025em}
-p {margin:6px 0 0;color:var(--sub)}
-button,select {color:inherit;background:var(--control);border:1px solid var(--edge);border-radius:8px;font:inherit;font-size:14px;font-weight:500;padding:7px 12px;cursor:pointer;min-height:38px}
-button:hover,select:hover {border-color:var(--sub)}
-:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
-nav button {height:40px;width:42px;display:grid;place-items:center;font-size:22px;padding:0}
-#count {white-space:nowrap;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
-#view {margin:0;display:grid;place-items:center;touch-action:pan-y pinch-zoom;height:clamp(300px,calc(100svh - 355px),750px)}
-#shot {display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;outline:1px solid var(--edge);cursor:zoom-in}
-#view {grid-template: minmax(0,1fr) / minmax(0,1fr)}
-#stages {flex-wrap:wrap;justify-content:center;gap:6px;min-height:48px;padding-top:6px}
-#stages[hidden] {visibility:hidden}
-#stages [aria-pressed=true] {color:var(--accent);background:var(--active);border-color:var(--accent)}
-.pager {justify-content:center;gap:0;margin:3px auto 10px}
-.pager button {width:32px;height:36px;padding:0;background:transparent;border:0;display:grid;place-items:center}
-.pager button::before {content:"";width:9px;height:9px;border-radius:8px;background:var(--edge)}
-.pager button[aria-current=true]::before {width:24px;background:var(--accent)}
-.pager button:hover::before {background:var(--sub)}
-footer {justify-content:space-between;color:var(--sub);border-top:1px solid var(--edge);padding-top:12px;flex-wrap:wrap;font-size:13px}
-dialog {background:var(--bg);border:0;color:inherit;padding:0;max-width:98vw;max-height:96vh;overflow:auto;border-radius:10px}
-dialog::backdrop {background:rgba(0,0,0,.75)}
-dialog img {display:block;cursor:zoom-out}
-dialog button {position:sticky;left:12px;top:0;margin:6px}
-@media(max-width:700px){
- main {padding:12px 14px}
- header {gap:6px;font-size:14px}
- header img {width:29px}
- select {font-size:14px;padding:6px}
- .turn {display:grid;grid-template-columns:1fr auto}
- .turn div {display:contents}
- p {grid-column:1/-1;grid-row:2;min-height:3em;margin:0}
- nav {gap:5px}nav button {width:34px}#count {font-size:12px}
- #view {height:75vw;max-height:65svh}
- #stages button {font-size:12px;padding:5px 8px}
- .pager button {width:min(9vw,36px)}
- footer {gap:4px}
-}
-</style>
-<main aria-label="Mac app tour" aria-roledescription="carousel">
- <header><img src="icons/NodeRunning.png" alt=""><div><strong>ESDN Node Flasher</strong>
-  <div class="intro">Check Dragino sensor nodes over Bluetooth before field deployment.</div></div>
-  <select id="jump" aria-label="Choose a screen"></select>
-  <a class="access" href="mailto:esdn@ecu.edu?subject=ESDN%20Node%20Flasher%20access" aria-label="Contact us for app access" title="Request app access from esdn@ecu.edu">Contact us ↗</a>
- </header>
- <section class="turn">
-  <div aria-live="polite" aria-atomic="true"><h1 id="heading"></h1><p id="note"></p></div>
-  <nav aria-label="Screens">
-   <button id="prev" aria-label="Previous screen" title="Previous (←)">←</button>
-   <span id="count"></span>
-   <button id="next" aria-label="Next screen" title="Next (→)">→</button>
-  </nav>
+<link rel="stylesheet" href="tour.css">
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 12 8-12 8Z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="bluetooth" viewBox="0 0 24 24"><path d="m6 6 12 12-6 4V2l6 4L6 18"/></symbol>
+ <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18m-12 0v10"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+</svg>
+<header>
+ <div class="bar wrap">
+  <a class="brand" href="#top"><img src="icons/NodeRunning.png" width="44" height="44" alt="">ESDN Node Flasher</a>
+  <nav id="links" aria-label="Main"><a href="#screens">Screenshots</a><a href="#how">How it works</a><a href="#firmware">Firmware</a><a href="#faq">FAQ</a></nav>
+  <a class="btn small" href="mailto:esdn@ecu.edu?subject=ESDN%20Node%20Flasher%20access">Contact us <svg class="ne"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main>
+ <div class="intro">
+  <canvas id="terrain" aria-hidden="true"></canvas><div aria-hidden="true" id="signals"><i class="beacon"></i><i class="beacon"></i></div>
+  <section class="hero wrap" aria-labelledby="headline">
+   <a class="news" href="#saved"><b>NEW IN 0.2</b> Import your node list <svg><use href="#arrow"/></svg></a>
+   <h1 id="headline">Sensor nodes,<br><span>ready for the field.</span></h1>
+   <p>Read Dragino nodes over Bluetooth, compare settings with a template, and verify firmware on your Mac.</p>
+   <div class="actions">
+    <a class="btn" href="#how"><svg><use href="#play"/></svg>See how it works</a>
+    <a class="btn outline" href="#access">Request access <svg><use href="#arrow"/></svg></a>
+   </div>
+  </section>
+  <section id="screens" class="carousel wrap" aria-label="Mac screenshots" aria-roledescription="carousel" tabindex="-1">
+   <div class="stage">
+    <button class="prev side" aria-label="Previous screenshot"><svg><use href="#arrow"/></svg></button>
+    <div class="window">
+     <div class="chrome">
+      <i class="traffic" aria-hidden="true"></i>
+      <span>ESDN Node Flasher</span>
+      <button class="zoom" aria-label="Enlarge screenshot"><svg><use href="#expand"/></svg></button>
+     </div>
+     <button class="picture" aria-label="Open full-size screenshot"><img id="shot" src="images/compare.png" alt="A sample device and its hourly template in ESDN Node Flasher" fetchpriority="high"></button>
+    </div>
+    <button class="next side" aria-label="Next screenshot"><svg><use href="#arrow"/></svg></button>
+   </div>
+   <div id="stages" role="group" aria-label="Simulated firmware stages" hidden></div>
+   <div class="caption">
+    <div aria-live="polite" aria-atomic="true"><h2 id="title">Compare settings</h2><p id="note">Find a difference between the node and its template.</p></div>
+    <div class="paging"><button class="prev" aria-label="Previous screen"><svg><use href="#arrow"/></svg></button>
+     <span id="count"></span><button class="next" aria-label="Next screen"><svg><use href="#arrow"/></svg></button></div>
+   </div>
+   <nav id="rail" aria-label="Choose a screenshot"></nav>
+   <p class="hint">Sample data · Select the image to enlarge it. Swipe to browse.</p>
+  </section>
+ </div>
+ <section id="how" class="section wrap">
+  <div class="heading"><div class="eyebrow">How it works</div>
+   <h2>One check <span>before deployment.</span></h2>
+   <p>Follow a sample station from the first Bluetooth signal to a verified change.</p></div>
+  <div class="workflow">
+   <div id="steps" role="group" aria-label="Walkthrough steps">
+    <button aria-pressed="true"><b>01</b><strong>Find the right node</strong><span>Match the station name and full IMEI or DevEUI before you connect.</span></button>
+    <button aria-pressed="false"><b>02</b><strong>Confirm the login</strong><span>The app uses the saved PIN and waits for the node to confirm. A Bluetooth acknowledgment only confirms delivery.</span></button>
+    <button aria-pressed="false"><b>03</b><strong>Spot the difference</strong><span>The station uploads every 30 minutes. Your template calls for an hour.</span></button>
+    <button aria-pressed="false"><b>04</b><strong>Verify the change</strong><span>After you approve a write, the app reads the settings again to check the new interval.</span></button>
+   </div>
+   <div class="simulation">
+    <div class="simbar"><svg><use href="#bluetooth"/></svg> BLE simulation <button id="pause">Pause</button></div>
+    <div id="scene" aria-live="off">
+     <div class="demo discover">
+      <div class="radar"><i></i><i></i><i></i><svg><use href="#bluetooth"/></svg></div>
+      <div class="row"><strong>Creek Station 02</strong><small>−50 dBm</small></div>
+      <div class="row"><strong>North Marsh</strong><small>−62 dBm</small></div>
+     </div>
+     <div class="demo login" hidden>
+      <div class="command">Creek Station 02</div>
+      <div class="log"><b>BLE</b> Connected</div><div class="log"><b>TX</b> Password sent</div>
+      <div class="log"><b>BLE</b> Write acknowledged</div><div class="log good"><b>RX</b> Login confirmed</div>
+      <div class="log"><b>TX</b> AT+CFG</div>
+     </div>
+     <div class="demo compare" hidden><div class="command">Upload interval <small>AT+TDC</small></div>
+      <div class="duo"><div>Node<strong>30 <small>min</small></strong><i></i></div><div>Template<strong>60 <small>min</small></strong><i></i></div></div>
+      <div class="notice">1 difference to review</div></div>
+     <div class="demo verify" hidden><div class="tick"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></div><strong>Settings verified</strong>
+      <div class="row">Node <small>3,600 seconds</small></div><div class="row">Hourly template <small>3,600 seconds</small></div>
+     </div>
+    </div>
+    <div class="progress"><i></i></div>
+   </div>
+  </div>
+  <p class="hint">This simulation runs in your browser. It never connects to a node.</p>
  </section>
- <figure id="view"><img id="shot" alt="" role="button" tabindex="0" aria-label="Enlarge screenshot" draggable="false"></figure>
- <div id="stages" role="group" aria-label="Simulated flash stages" hidden></div>
- <nav class="pager" aria-label="Jump to a screen"></nav>
- <footer><span>Mac tour · Sample data · Simulated firmware transfer</span><span>Swipe or use ← → &nbsp; · &nbsp; Select an image to enlarge</span>
-  <div class="credit">For app access, email <a href="mailto:esdn@ecu.edu?subject=ESDN%20Node%20Flasher%20access">esdn@ecu.edu</a>. Please omit passwords and device IDs.</div>
-  <div class="credit">Boris Dessimond, Dr. Sc. &nbsp; · &nbsp; Fully built with Codex for Researchers.</div>
- </footer>
+ <section class="section wrap" id="tools">
+  <div class="heading"><div class="eyebrow">Inside the app</div><h2>From one station <span>to a whole network.</span></h2></div>
+  <div class="features">
+   <article><svg><use href="#box"/></svg><h3>Bring your node list</h3><p>Import Excel, CSV or TSV. Match saved AT PINs to full device IDs and review conflicts before saving.</p><a href="#saved">See saved nodes <svg><use href="#arrow"/></svg></a></article>
+   <article><svg><use href="#pulse"/></svg><h3>Follow the connection</h3><p>Watch login and reconnects in the BLE terminal. Query a setting or send a command directly.</p><a href="#terminal">Open the terminal view <svg><use href="#arrow"/></svg></a></article>
+   <article><svg><use href="#bluetooth"/></svg><h3>Check the firmware</h3><p>Review a verified SDI12-CB image, follow the transfer and check the version after reboot.</p><a href="#firmware">Step through a flash <svg><use href="#arrow"/></svg></a></article>
+  </div>
+ </section>
+ <section id="faq" class="section wrap">
+  <div class="heading"><div class="eyebrow">FAQ</div><h2>Before you connect</h2></div>
+  <details><summary>What do I need on my Mac?</summary><p>The Mac build runs on Apple silicon with macOS 14 or later. Allow Bluetooth access for the app. The build is ad hoc signed and has no Apple notarization, so macOS may block it.</p></details>
+  <details><summary>Which nodes can I use?</summary><p>Use the 15-digit IMEI for cellular nodes or the 16-character DevEUI for LoRaWAN nodes. Compatible DevEUI nodes support reads. The app supports firmware flashing on the SDI12-CB.</p></details>
+  <details><summary>What happens if Bluetooth drops?</summary><p>During a saved-PIN cellular read, the app can reconnect to the same device up to twice before login. It never automatically repeats a settings write. The BLE indicator shows when the link drops.</p><a href="#guide">View the connection guide <svg><use href="#arrow"/></svg></a></details>
+  <details><summary>Where are my PINs stored?</summary><p>The Mac app stores PINs as plain text in files restricted to your account. Exports leave them out by default. If you include PINs, anyone with the workbook can read them. Keep it private.</p></details>
+ </section>
+ <section id="access" class="section wrap">
+  <div class="heading"><div class="eyebrow">Get the Mac app</div><h2>Request <span>access.</span></h2>
+   <p>Tell us which nodes you use and a little about your project.<br>Leave out passwords, device IDs and private files.</p>
+   <a class="btn" href="mailto:esdn@ecu.edu?subject=ESDN%20Node%20Flasher%20access"><svg><use href="#mail"/></svg>esdn@ecu.edu</a>
+  </div>
+ </section>
 </main>
-<dialog aria-label="Full size screenshot"><button id="close">Close</button><img alt=""></dialog>
-<script>
-const screens = [
- ['Compare settings','The highlighted TDC row shows a 30-minute upload interval. The hourly template expects 60.','images/compare.png'],
- ['Choose firmware','Check the running version and select a verified file for the SDI12-CB.','images/firmware.png'],
- ['Flash firmware','Simulation · The node has acknowledged 81,920 of 115,716 bytes.','images/flash.png'],
- ['Find a node','Match the device ID, then choose Connect to read its settings.','images/find.png'],
- ['Saved nodes','Import your station list once. The app remembers each AT PIN by the full Bluetooth ID.','images/saved-nodes.png'],
- ['Templates folder','Share a saved JSON file or keep separate versions for each site.','images/templates.jpg'],
- ['Edit a template','The eye compares a setting. The pencil allows changes after confirmation.','images/editor.png'],
- ['Bluetooth guide','The radio acknowledges delivery. The node confirms login.','images/ble-guide.png'],
- ['BLE terminal','The AT+TDC=? query returns the upload interval in seconds.','images/terminal.png']
-];
-const flash = [
- ['Review','Simulation · Check the chosen version and device before confirming.','images/flash-review.png'],
- ['Write',screens[2][1],screens[2][2]],
- ['Reboot','Simulation · All bytes arrived. The app waits for the node to restart.','images/flash-check.png'],
- ['Verify','Simulation · The node reported the expected firmware version, 1.2.0.','images/flash-verified.png']
-];
-const el = selector => document.querySelector(selector);
-const shot=el('#shot'), view=el('#view'), jump=el('#jump'), modal=el('dialog'), stages=el('#stages');
-let index=0, stage=1, start;
-function render(){
- const [title,caption,url]=screens[index];
- const [step,detail,frame]=flash[stage];
- const flashing=index===2;
- el('#heading').textContent=title;
- el('#note').textContent=flashing ? detail : caption;
- shot.src=flashing ? frame : url;
- shot.alt=flashing ? title+' · '+step+' · '+detail : title+' · '+caption;
- shot.setAttribute('aria-label','Enlarge '+shot.alt);
- jump.selectedIndex=index;
- el('#count').textContent=(index+1)+' / '+screens.length;
- stages.hidden=!flashing;
- Array.from(stages.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));
- Array.from(el('.pager').children).forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
-}
-function go(i){index=(i+screens.length)%screens.length;render()}
-screens.forEach(([title],i)=>{
- jump.add(new Option(title,String(i)));
- const b=document.createElement('button');
- b.title=title;b.setAttribute('aria-label',title);b.onclick=()=>go(i);el('.pager').append(b);
-});
-flash.forEach(([name],i)=>{
- const b=document.createElement('button');
- b.textContent=name;b.onclick=()=>{stage=i;render()};stages.append(b);
-});
-jump.onchange=()=>go(jump.selectedIndex);
-el('#prev').onclick=()=>go(index-1);
-el('#next').onclick=()=>go(index+1);
-function zoom(){
- const large=el('dialog img');large.src=shot.src;large.alt=shot.alt;
- modal.showModal();modal.scrollTop=modal.scrollLeft=0;
-}
-shot.onclick=zoom;
-modal.onclick=()=>modal.close();
-document.addEventListener('keydown',e=>{
- if(modal.open||e.target===jump||e.metaKey||e.altKey||e.ctrlKey)return;
- if(e.key==='ArrowRight')go(index+1);
- else if(e.key==='ArrowLeft')go(index-1);
- else if(e.key==='Home')go(0);
- else if(e.key==='End')go(screens.length-1);
- else if(e.target===shot && ['Enter',' '].includes(e.key))zoom();
- else return;
- e.preventDefault();
-});
-view.addEventListener('touchstart',e=>{start=e.touches.length===1 ? e.touches[0]:null},{passive:true});
-view.addEventListener('touchend',e=>{
- if(!start)return;
- const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
- if(Math.abs(dx)>42 && Math.abs(dx)>1.5*Math.abs(dy)){e.preventDefault();go(index+(dx<0?1:-1))}
- start=null;
-},{passive:false});
-render();
-</script>
+<footer class="wrap"><a href="#top" class="brand">ESDN Node Flasher <svg><use href="#arrow"/></svg></a><span>Boris Dessimond, Dr. Sc. · ECU Water Resources Center</span><span>Fully built with Codex for Researchers.</span></footer>
+<dialog aria-label="Screenshot viewer">
+ <div class="viewer"><div class="toolbar"><button class="prev" aria-label="Previous image"><svg><use href="#arrow"/></svg></button><b></b><button class="next" aria-label="Next image"><svg><use href="#arrow"/></svg></button><button id="close" aria-label="Close viewer" autofocus>×</button></div>
+ <button id="large" aria-label="Toggle actual size"><img alt=""></button></div>
+</dialog>
+<script src="tour.js"></script>
+</body>
 </html>
