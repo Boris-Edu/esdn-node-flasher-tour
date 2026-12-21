@@ -166,11 +166,12 @@ show(0);route();
 const captures=[
  ['images/find.png','Find a Bluetooth node — Creek Station 02 and its Connect button',2,34,96,11],
  ['images/terminal.png','BLE terminal — write acknowledgment and PIN accepted',2.5,37.2,67,8.6],
- ['images/settings-review.png','Comparison — TDC differs, 1800 versus 3600 seconds',2.2,49,95.6,4.2],
- ['images/settings-verified.png','Readback — TDC matches at 3600 seconds',2.2,49,95.6,4.2]
+ ['images/settings-review.png','Status column — an amber warning marks the upload interval',86.1,33.2,13.1,47.3],
+ ['images/settings-verified.png','Status column — all settings now have green checkmarks',86.1,33.2,13.1,47.3]
 ];
 function mark(container,n){
  const [url,caption,...bounds]=captures[n], image=container.querySelector('img');
+ container.classList.toggle('status-focus',n===2||n===3);
  image.src=url;image.alt=caption;
  ['--x','--y','--w','--h'].forEach((k,i)=>container.style.setProperty(k,bounds[i]+'%'));
 }
@@ -181,7 +182,7 @@ $('#focus').onclick=()=>{
  detailView.showModal();sync();
  const scroller=$('.inspect');
  // Keep the relevant part of the window in view on a phone.
- const focalX=[.8,.38,.48,.48][active];
+ const focalX=[.8,.38,.93,.93][active];
  scroller.scrollLeft=scroller.scrollWidth*focalX-scroller.clientWidth/2;
  scroller.scrollTop=marked.offsetHeight*(captures[active][3]+captures[active][5]/2)/100-scroller.clientHeight/2;
 };

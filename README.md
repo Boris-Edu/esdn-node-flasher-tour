@@ -4,6 +4,6 @@
 
 This public tour of the Mac app for Dragino sensor nodes uses sample data and a simulated firmware transfer. Please keep passwords, device IDs and node tables out of emails and public issues.
 
-Authored by **Boris Dessimond, Dr. Sc.**
+Authored by **Boris Dessimond, PhD**
 
-Fully built with Codex for Researchers.
+Fully built with Codex for Faculty and Researchers.

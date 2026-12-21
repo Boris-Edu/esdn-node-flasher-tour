@@ -80,8 +80,8 @@
    <div id="steps" role="group" aria-label="Walkthrough steps">
     <button aria-pressed="true"><b>01</b><strong>Find the right node</strong><span>Match the station name and full IMEI or DevEUI before you connect.</span></button>
     <button aria-pressed="false"><b>02</b><strong>Confirm the login</strong><span>The app uses the saved PIN and waits for the node to confirm. A Bluetooth acknowledgment only confirms delivery.</span></button>
-    <button aria-pressed="false"><b>03</b><strong>Spot the difference</strong><span>The station uploads every 30 minutes. Your template calls for an hour.</span></button>
-    <button aria-pressed="false"><b>04</b><strong>Verify the change</strong><span>After you approve a write, the app reads the settings again to check the new interval.</span></button>
+    <button aria-pressed="false"><b>03</b><strong>Spot the difference</strong><span>The warning in the Status column marks TDC. The node uploads every 30 minutes instead of every hour.</span></button>
+    <button aria-pressed="false"><b>04</b><strong>Verify the change</strong><span>After the write, a fresh read shows a green checkmark for TDC. Write is disabled because the settings match.</span></button>
    </div>
    <div class="simulation">
     <div class="simbar"><svg><use href="#bluetooth"/></svg> BLE simulation <button id="pause">Pause</button></div>
@@ -133,13 +133,14 @@
   <details><summary>Where are my PINs stored?</summary><p>The Mac app stores PINs as plain text in files restricted to your account. Exports leave them out by default. If you include PINs, anyone with the workbook can read them. Keep it private.</p></details>
  </section>
  <section id="access" class="section wrap">
+  <a href="https://water.ecu.edu/" class="wrc-signature"><img src="images/ecu-wrc.png" width="4123" height="703" alt="ECU Water Resources Center"></a>
   <div class="heading"><div class="eyebrow">Get the Mac app</div><h2>Request <span>access.</span></h2>
    <p>Tell us which nodes you use and a little about your project.<br>Leave out passwords, device IDs and private files.</p>
    <a class="btn" href="mailto:esdn@ecu.edu?subject=ESDN%20Node%20Flasher%20access"><svg><use href="#mail"/></svg>esdn@ecu.edu</a>
   </div>
  </section>
 </main>
-<footer class="wrap"><a href="https://water.ecu.edu/" class="wrc-footer"><img src="images/ecu-wrc.png" width="4123" height="703" alt="ECU Water Resources Center"></a><span>Boris Dessimond, Dr. Sc. · ECU Water Resources Center</span><span>Fully built with Codex for Researchers.</span></footer>
+<footer class="wrap"><span>Boris Dessimond, PhD · ECU Water Resources Center</span><span>Fully built with <a href="https://academy.openai.com/en/public/clubs/higher-education-05x4z/resources/codex-for-faculty-and-researchers-follow-along-guide-2026-06-09">Codex for Faculty and Researchers</a>.</span></footer>
 <dialog id="detail" aria-label="Highlighted app screenshot">
  <div class="toolbar"><b></b><button aria-label="Close highlighted screenshot" autofocus>×</button></div>
  <div class="inspect"><div class="marked"><img alt=""><span class="spot"></span></div></div>
