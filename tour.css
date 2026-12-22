@@ -38,17 +38,25 @@ header{position:sticky;top:0;z-index:10;background:#140c20ef;backdrop-filter:blu
 .beacon:last-child{border-color:var(--haze);animation-delay:-2.25s}
 @keyframes radiate{0%{transform:translate(-50%,-50%) scale(.15);opacity:0}12%{opacity:.95}75%,100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.beacon{display:none}}
-.hero{padding:clamp(20px,3vh,42px) 0 54px;text-align:center}
-.hero-icon{width:clamp(192px,23vh,248px);margin:auto;isolation:isolate;position:relative}
+.hero{
+ display:grid;grid-template-columns:60% 40%;align-items:center;
+ grid-template-areas:"heading icon" "copy icon" "actions icon";
+ max-width:1080px;padding:clamp(56px,6vw,90px) 0 clamp(72px,7vw,108px)
+}
+.hero h1{grid-area:heading}
+.hero p{grid-area:copy}
+.hero .actions{grid-area:actions;justify-content:flex-start}
+.hero .institution{grid-area:institution}
+.hero-icon{grid-area:icon;width:94%;max-width:394px;justify-self:end;isolation:isolate;position:relative}
 .hero-icon img{width:100%;height:auto;filter:drop-shadow(0 18px 20px #09011680)}
 .hero-icon:before{content:"";position:absolute;z-index:-1;inset:-28%;background:radial-gradient(ellipse at 48% 54%,#8239df69,transparent 68%);pointer-events:none}
 .news{display:inline-flex;background:#29143dba;padding:5px 12px 5px 5px;color:#f3eaff;font-size:13px;border:1px solid #6471a055}
 .news b,.eyebrow{font:600 12px var(--display);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
 .news b{letter-spacing:.07em;background:#592a8a;padding:5px 9px;border-radius:99px;font-size:10.5px}
 .news svg{width:15px;color:var(--haze)}
-h1{font-size:clamp(62px,6.85vw,104px);margin:5px 0 22px;line-height:1.09;font-weight:570;letter-spacing:-.035em}
+h1{font-size:min(7.65vw,92px);margin:0 0 22px;line-height:1.09;font-weight:570;letter-spacing:-.035em}
 h1 span,.heading h2 span{background:var(--wash);color:transparent;background-clip:text;-webkit-background-clip:text}
-.hero p{margin:auto;max-width:625px;text-wrap:balance;font-size:clamp(18px,1.5vw,21px);line-height:1.52;color:#ebdeef;letter-spacing:-.012em}
+.hero p{max-width:565px;text-wrap:pretty;font-size:clamp(18px,1.5vw,21px);line-height:1.52;color:#ebdeef;letter-spacing:-.012em}
 .actions{margin-top:30px;justify-content:center;gap:14px}
 .carousel{width:min(918px,80%,max(610px,calc((100svh - 205px) / .72)));text-align:center;outline:none}
 .stage{position:relative}
@@ -202,7 +210,9 @@ html:has(dialog[open]){overflow:hidden}
  .bar{gap:18px}#links{gap:16px}.institution img{width:172px}.bar .brand{padding-left:12px;font-size:18px}
 }
 @media(max-width:1040px){
- .institution.compact img{width:225px} .institution{display:none}.institution.compact{display:block;width:fit-content;margin:0 auto 8px}.hero{padding-top:34px}.bar .brand{border:0;padding-left:0}
+ .institution.compact img{width:225px} .institution{display:none}.institution.compact{display:block;width:fit-content;margin:0 auto 8px}.hero{padding-top:34px;grid-template-areas:"institution institution" "heading icon" "copy icon" "actions icon"}
+ .hero .institution.compact{margin-bottom:38px}
+ .hero p{max-width:94%}.bar .brand{border:0;padding-left:0}
 }
 @media(max-width:960px){
  .bar{gap:20px}#links{gap:19px}
@@ -218,7 +228,6 @@ html:has(dialog[open]){overflow:hidden}
  html{scroll-padding-top:76px}
  .bar{height:62px;gap:6px}
  .brand{font-size:18px;gap:4px}
- .brand img{width:36px;height:36px}
  .bar .brand{padding:0;border:0}
  .menu{display:grid;place-items:center;width:36px;height:44px}
  .btn.small{margin-left:auto;font-size:13px;height:34px;padding:0 13px;gap:2px}
@@ -241,11 +250,17 @@ html:has(dialog[open]){overflow:hidden}
  .features p{margin:8px 0 18px}
  footer{flex-direction:column;gap:10px;text-align:center}
 }
+@media(max-width:759px){
+ .hero{grid-template-areas:"institution institution" "heading icon" "copy copy" "actions actions";grid-template-columns:56% 44%;max-width:540px}
+ .hero .institution.compact{margin-bottom:18px}
+ .hero-icon{width:108%;min-width:152px;margin-right:-5%}
+ .hero h1{font-size:min(9.35vw,55px);margin:0;line-height:1.07}
+ .hero p{margin:20px auto 0;max-width:460px;text-wrap:balance;text-align:center}
+ .hero .actions{justify-content:center}
+}
 @media(max-width:620px){
  .hero{padding:24px 0 52px}
- .hero-icon{width:clamp(152px,43vw,188px)}
- h1{font-size:10.6vw;line-height:1.04;letter-spacing:-.035em;margin:6px 0 18px}
- .hero p{font-size:16px;max-width:355px}
+ .hero p{font-size:16px}
  .actions{gap:9px;margin-top:24px}
  .actions .btn{font-size:14px;padding:0 15px;gap:5px;height:44px}
  .actions svg{width:16px}

@@ -32,7 +32,7 @@ function terrain(){
  const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(devicePixelRatio,2);
  canvas.width=w*scale; canvas.height=h*scale;ctx.scale(scale,scale);
  const phone=w<760;
- const Y=$('.hero').offsetHeight-(phone?43:198);
+ const Y=$('.hero').offsetHeight-(phone?9:Math.min(72,Math.max(0,(w-1050)*.2)));
  const extent=phone?w*.6:Math.min(w*.58,990);
  for(const right of [false,true]){
   ctx.save();
@@ -56,7 +56,10 @@ function terrain(){
   }
   ctx.globalAlpha=1;
   for(const [pct,t,rise] of (right?[[.14,.23,113],[.31,.32,50],[.056,.84,68]]:[[.18,.16,112],[.33,.52,62],[.054,.7,48]])){
-    const x=pct*extent,base=wave(x,t),y=base-rise*(phone?.42:1),size=pct<.1?.57:pct>.3?.74:1;
+    // Keep the signal rings clear of the copy as the hero narrows.
+    const edge=rise>100&&!phone&&w<1410;
+    const x=edge?Math.max(22,(w-1080)/2-44):pct*extent;
+    const base=wave(x,t),y=base-rise*(phone ? .36 : edge ? .54 : 1),size=pct<.1?.57:pct>.3?.74:1;
     if(rise>100){
       const point=all('.beacon')[Number(right)];
       point.style.left=(right?w-x:x)+'px';point.style.top=y+'px';
